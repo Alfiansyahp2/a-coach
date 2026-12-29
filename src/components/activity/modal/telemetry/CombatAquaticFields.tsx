@@ -6,6 +6,7 @@ import { Swords, Waves } from "lucide-react";
 export interface CombatAquaticData {
   roundsCount?: number;
   roundDurationMinutes?: number;
+  isGiBjj?: boolean;
   strokeRateSpm?: number;
   poolLengthMeters?: number;
   averageLapTimeSeconds?: number;
@@ -38,7 +39,7 @@ export function CombatAquaticFields({
           </span>
           <span className="text-[10px] text-[var(--color-text-muted)]">Protokol SCAT6 &amp; Laktat</span>
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <div>
             <label className="block text-[9px] text-[var(--color-text-secondary)] uppercase">Jumlah Ronde</label>
             <input
@@ -60,6 +61,17 @@ export function CombatAquaticFields({
               placeholder="e.g. 3"
               className="w-full px-2 py-1 rounded bg-[var(--color-surface-muted)] border border-[var(--color-border)] text-xs text-[var(--color-text-primary)] font-tabular"
             />
+          </div>
+          <div className="col-span-2 sm:col-span-1 flex items-end">
+            <label className="w-full flex items-center gap-1.5 px-2 py-1 rounded bg-[var(--color-surface-muted)] border border-[var(--color-border)] text-[10px] text-[var(--color-text-primary)] cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={Boolean(data.isGiBjj)}
+                onChange={(e) => onChange({ ...data, isGiBjj: e.target.checked })}
+                className="accent-[var(--color-cycling)]"
+              />
+              <span>Mode Gi (1.25x Grip)</span>
+            </label>
           </div>
         </div>
       </div>
