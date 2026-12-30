@@ -7,6 +7,10 @@ import {
   SportTelemetryPayload,
 } from '@/lib/domain/coach';
 import { saveSportActivityTelemetry, getSportActivityTelemetry } from '@/lib/db';
+import {
+  computeCaborTelemetryViaPython,
+  computeHybridArbitrationViaPython,
+} from '@/lib/api/coachPythonClient';
 
 export async function GET(request: Request) {
   await connection();
@@ -37,9 +41,20 @@ export async function GET(request: Request) {
           timestamp: r.session_timestamp || r.created_at,
         };
       });
+      const pySessions = recentSessions.map((s) => ({
+        session_id: s.sessionId,
+        sport_code: s.sportCode,
+        start_time_iso: s.timestamp,
+        duration_minutes: s.durationMinutes,
+        intensity_rpe: s.sessionRpe,
+      }));
+      const pyArbitration = await computeHybridArbitrationViaPython(pySessions);
       const arbitration = globalSystemicFatigueArbiter.arbitrateHybridSchedule(recentSessions);
+
       return NextResponse.json({
         success: true,
+        engineSource: pyArbitration ? 'python_engine' : 'typescript_fallback',
+        pythonArbitration: pyArbitration?.arbitration || null,
         arbitration,
       });
     }
@@ -93,20 +108,32 @@ export async function POST(request: Request) {
       subjectiveSymptoms,
     };
 
-    let prescription;
-    let arbitration;
+    const [pythonTelemetry, tsResult] = await Promise.all([
+      computeCaborTelemetryViaPython(
+        sportCode,
+        Number(durationMinutes),
+        Number(sessionRpe),
+        sportSpecificMetrics
+      ),
+      body.arbitrateHybrid
+        ? sportCoordinatorRouter.arbitrateAndDispatch(
+            payload,
+            body.recentSessions || [],
+            body.healthContext
+          )
+        : sportCoordinatorRouter.dispatchTelemetry(payload),
+    ]);
 
-    if (body.arbitrateHybrid) {
-      const result = await sportCoordinatorRouter.arbitrateAndDispatch(
-        payload,
-        body.recentSessions || [],
-        body.healthContext
-      );
-      prescription = result.localPrescription;
-      arbitration = result.arbitration;
-    } else {
-      // Dispatch to decoupled sport agent directly
-      prescription = await sportCoordinatorRouter.dispatchTelemetry(payload);
+    const prescription: any = body.arbitrateHybrid
+      ? (tsResult as any).localPrescription
+      : tsResult;
+    const arbitration = body.arbitrateHybrid
+      ? (tsResult as any).arbitration
+      : undefined;
+
+    if (pythonTelemetry) {
+      prescription.pythonEngineMetrics = pythonTelemetry.metrics;
+      prescription.engineSource = 'python_engine';
     }
 
     // Persist in sport_activity_telemetry table
@@ -121,7 +148,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
+      engineSource: pythonTelemetry ? 'python_engine' : 'typescript_fallback',
       prescription,
+      pythonMetrics: pythonTelemetry?.metrics || null,
       arbitration,
       recordId: savedRecord?.id,
     });

@@ -2,7 +2,7 @@
 
 **Status:** CONFIRMED & AUDITED  
 **Repository:** `project_strava` (Personal Sports Training & Performance Platform)  
-**Total Changelog Records:** 113 Berkas Dokumentasi Aktif  
+**Total Changelog Records:** 114 Berkas Dokumentasi Aktif  
 **Owner:** Principal UI/UX Architect & Lead Telemetry Engineer  
 
 ---
@@ -65,8 +65,9 @@ Mencatat evolusi visual antarmuka dari fase awal hingga kalender multi-model & t
 ---
 
 
-### B. Backend & Mesin Komputasi Sains Olahraga ([`feat/backend/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/)) — 29 Berkas
+### B. Backend & Mesin Komputasi Sains Olahraga ([`feat/backend/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/)) — 30 Berkas
 
+- [`2026-12-30_13-15-00_feat-phase-5-nextjs-to-python-cabor-telemetry-bridge.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_13-15-00_feat-phase-5-nextjs-to-python-cabor-telemetry-bridge.md) — Implementasi Phase 5 Bridge Next.js API ke FastAPI Python Engine (`caborPythonBridge.ts` & `/api/coach/multi-sport`): Menghubungkan route Next.js ke endpoint `/calculate/coach/cabor-telemetry` dan `/calculate/coach/hybrid-arbitration` secara paralel dengan fallback TypeScript yang aman.
 - [`2026-12-30_06-55-00_feat-phase-4-polymorphic-activity-detail-telemetry-cards.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_06-55-00_feat-phase-4-polymorphic-activity-detail-telemetry-cards.md) — Implementasi Phase 4 Polymorphic Activity Detail View (`ActivitySportPolymorphicDeck.tsx` & kartu klaster Strength, Combat, Team, Precision/Extreme): Adaptasi halaman detail aktivitas berdasarkan klaster fisiologis dari `sport_activity_telemetry` tanpa menampilkan peta GPS atau pace kosong pada cabor non-siklik.
 - [`2026-12-30_06-15-00_feat-phase-3-live-formula-preview-and-telemetry-ingress.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_06-15-00_feat-phase-3-live-formula-preview-and-telemetry-ingress.md) — Implementasi Phase 3 Live Formula Preview (`liveTelemetryPreview.ts`): Kalkulasi real-time 6 klaster fisiologis (Tonase, 1RM Brzycki, Sheiko INOL, SWOLF, Catapult PlayerLoad, Draw Volume, dan mode BJJ Gi 1.25x) beserta integrasi `<LiveFormulaPreviewBanner />` pada modal ingress.
 - [`2026-11-23_01-10-00_refactor-phase-1-strength-rpe-calibration-and-calisthenics-levers.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-11-23_01-10-00_refactor-phase-1-strength-rpe-calibration-and-calisthenics-levers.md) — Refaktor Fase 1 Mesin Kekuatan (`strength_engine.py`): Kalibrasi 1RM berbasis RPE/RIR (Reactive Training Systems), progresi tuas biomekanika kalistenik (Tuck, Adv Tuck, Straddle, Full), penanganan aman sesi kosong (guard clause), dan pengali kelelahan SSP non-linier Boris Sheiko untuk angkatan berat $\ge 90\%$.

@@ -7,6 +7,11 @@ import { Activity, AthletePainLog, AthleteTrainingResponse, PMCResponse, Session
 import { WeeklyProMetrics } from "@/lib/domain/analytics/weeklyRecapTypes";
 import { computeLocalWeeklyProMetrics } from "@/lib/domain/analytics/weeklyRecapProCalculator";
 
+export {
+  computeCaborTelemetryViaPython,
+  computeHybridArbitrationViaPython,
+} from "./caborPythonBridge";
+
 const PYTHON_ENGINE_URL = process.env.PYTHON_ENGINE_URL || "http://127.0.0.1:8000";
 
 /**
