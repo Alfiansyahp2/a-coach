@@ -6,8 +6,10 @@ import {
   getUser,
   getAdjacentActivities,
   getWorkoutActivityMatches,
+  getSportActivityTelemetry,
   DEFAULT_USER_ID,
 } from "@/lib/db";
+import { findSystemSport } from "@/lib/domain/sports/systemSportsRegistry";
 import {
   speedMpsToPace,
   speedMpsToKmh,
@@ -21,6 +23,10 @@ import { ActivityBiometricsCards } from "@/components/activity/detail/ActivityBi
 import { ActivityHeartRateZones } from "@/components/activity/detail/ActivityHeartRateZones";
 import { ActivityPlanMatchCard } from "@/components/activity/detail/ActivityPlanMatchCard";
 import { ActivityDetailFooter } from "@/components/activity/detail/ActivityDetailFooter";
+import {
+  ActivitySportPolymorphicDeck,
+  resolveSportCluster,
+} from "@/components/activity/detail/ActivitySportPolymorphicDeck";
 
 interface ActivityDetailPageProps {
   params: Promise<{ id: string }>;
@@ -57,12 +63,25 @@ async function ActivityDetailContent({ params }: ActivityDetailPageProps) {
     notFound();
   }
 
-  // Check if matched with any planned workout and fetch adjacent activities
-  const [matches, { prev, next }] = await Promise.all([
+  // Check if matched with any planned workout, adjacent activities, and sport telemetry
+  const [matches, { prev, next }, telemetryRecords] = await Promise.all([
     getWorkoutActivityMatches(DEFAULT_USER_ID),
     getAdjacentActivities(activity.id, DEFAULT_USER_ID),
+    getSportActivityTelemetry(DEFAULT_USER_ID, { limit: 30 }),
   ]);
   const match = matches.find((m) => m.activity_id === activity.id);
+
+  const cluster = resolveSportCluster(activity.sport_type);
+  const isCyclicEndurance = cluster === "CYCLIC_ENDURANCE";
+  const matchedSysSport = findSystemSport(activity.sport_type);
+  const actTimeMs = new Date(activity.start_date).getTime();
+  const matchedTelemetry = telemetryRecords.find((rec) => {
+    const codeMatches =
+      rec.sport_code === matchedSysSport?.code ||
+      rec.sport_code.toLowerCase() === activity.sport_type.toLowerCase();
+    const recTimeMs = new Date(rec.session_timestamp).getTime();
+    return codeMatches && Math.abs(recTimeMs - actTimeMs) < 12 * 3600 * 1000;
+  });
 
   const isRun = activity.sport_type.toLowerCase().includes("run");
   const paceStr = speedMpsToPace(activity.average_speed_mps);
@@ -110,19 +129,30 @@ async function ActivityDetailContent({ params }: ActivityDetailPageProps) {
           speedKmhStr={speedKmhStr}
         />
 
-        {/* GPS Track Map Showcase (If track image exists) */}
-        <ActivityGpsTrackMap activity={activity} />
+        {/* Polymorphic Sport-Specific Telemetry Deck (Non-Cyclic Cabor) */}
+        {!isCyclicEndurance && (
+          <ActivitySportPolymorphicDeck
+            activity={activity}
+            user={user}
+            telemetryData={matchedTelemetry?.telemetry_data}
+          />
+        )}
 
-        {/* Section 1: Primary Kinematic Telemetry */}
-        <ActivityKinematicsCards
-          activity={activity}
-          isRun={isRun}
-          paceStr={paceStr}
-          speedKmhStr={speedKmhStr}
-          maxSpeedStr={maxSpeedStr}
-          pauseSeconds={pauseSeconds}
-          movingRatio={movingRatio}
-        />
+        {/* GPS Track Map Showcase (Cyclic / Outdoor with Polyline) */}
+        {isCyclicEndurance && <ActivityGpsTrackMap activity={activity} />}
+
+        {/* Section 1: Primary Kinematic Telemetry (Cyclic / Distance Sports) */}
+        {(isCyclicEndurance || activity.distance_meters > 0) && (
+          <ActivityKinematicsCards
+            activity={activity}
+            isRun={isRun}
+            paceStr={paceStr}
+            speedKmhStr={speedKmhStr}
+            maxSpeedStr={maxSpeedStr}
+            pauseSeconds={pauseSeconds}
+            movingRatio={movingRatio}
+          />
+        )}
 
         {/* Section 2: Biometric & Sensor Telemetry */}
         <ActivityBiometricsCards

@@ -7,6 +7,8 @@ import { TeamRacquetFunctionalFields, TeamRacquetFunctionalData } from "./teleme
 import { createDynamicSportCoachSchema } from "@/lib/domain/coach/schema/sportCoachUiSchema";
 import { DynamicTelemetryForm } from "@/components/coach/dynamic/DynamicTelemetryForm";
 import { SportCluster } from "@/types/sportTelemetry";
+import { computeLiveFormulaPreview } from "@/lib/domain/sports/liveTelemetryPreview";
+import { LiveFormulaPreviewBanner } from "./telemetry/LiveFormulaPreviewBanner";
 
 export interface SportSpecificData
   extends StrengthTelemetryData,
@@ -16,12 +18,14 @@ export interface SportSpecificData
 
 interface SportSpecificTelemetryFieldsProps {
   sportType: string;
+  durationMinutes?: number;
   data: SportSpecificData;
   onChange: (data: SportSpecificData) => void;
 }
 
 export function SportSpecificTelemetryFields({
   sportType,
+  durationMinutes,
   data,
   onChange,
 }: SportSpecificTelemetryFieldsProps) {
@@ -100,30 +104,51 @@ export function SportSpecificTelemetryFields({
     return createDynamicSportCoachSchema(sportType || "Custom", sportType || "Cabang Kustom", dynamicFallbackCluster);
   }, [sportType, dynamicFallbackCluster]);
 
+  const livePreview = useMemo(
+    () =>
+      computeLiveFormulaPreview({
+        sportType,
+        durationMinutes,
+        ...data,
+      }),
+    [sportType, durationMinutes, data]
+  );
+
   if (isStrength) {
-    return <StrengthTelemetryFields data={data} onChange={(d) => onChange({ ...data, ...d })} />;
+    return (
+      <div>
+        <StrengthTelemetryFields data={data} onChange={(d) => onChange({ ...data, ...d })} />
+        <LiveFormulaPreviewBanner preview={livePreview} />
+      </div>
+    );
   }
 
   if (isCombat || isAquatic) {
     return (
-      <CombatAquaticFields
-        isCombat={isCombat}
-        isAquatic={isAquatic}
-        data={data}
-        onChange={(d) => onChange({ ...data, ...d })}
-      />
+      <div>
+        <CombatAquaticFields
+          isCombat={isCombat}
+          isAquatic={isAquatic}
+          data={data}
+          onChange={(d) => onChange({ ...data, ...d })}
+        />
+        <LiveFormulaPreviewBanner preview={livePreview} />
+      </div>
     );
   }
 
   if (isTeam || isRacquetOrPrecision || isFunctionalExtreme) {
     return (
-      <TeamRacquetFunctionalFields
-        isTeam={isTeam}
-        isRacquetOrPrecision={isRacquetOrPrecision}
-        isFunctionalExtreme={isFunctionalExtreme}
-        data={data}
-        onChange={(d) => onChange({ ...data, ...d })}
-      />
+      <div>
+        <TeamRacquetFunctionalFields
+          isTeam={isTeam}
+          isRacquetOrPrecision={isRacquetOrPrecision}
+          isFunctionalExtreme={isFunctionalExtreme}
+          data={data}
+          onChange={(d) => onChange({ ...data, ...d })}
+        />
+        <LiveFormulaPreviewBanner preview={livePreview} />
+      </div>
     );
   }
 
