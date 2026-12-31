@@ -2,7 +2,7 @@
 
 **Status:** CONFIRMED & AUDITED  
 **Repository:** `project_strava` (Personal Sports Training & Performance Platform)  
-**Total Changelog Records:** 110 Berkas Dokumentasi Aktif  
+**Total Changelog Records:** 114 Berkas Dokumentasi Aktif  
 **Owner:** Principal UI/UX Architect & Lead Telemetry Engineer  
 
 ---
@@ -35,10 +35,12 @@ docs/10-changelog/
 
 ## 2. Katalog Domain & Riwayat Iterasi
 
-### A. Antarmuka Atletik & Desain Sistem ([`feat/ui/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/ui/)) — 38 Berkas
+### A. Antarmuka Atletik & Desain Sistem ([`feat/ui/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/ui/)) — 39 Berkas
 
 Mencatat evolusi visual antarmuka dari fase awal hingga kalender multi-model & telemetri multi-sport:
 
+- **Dynamic Athlete Repertoire, Sport Vault Modal 33 Cabor, & Integrasi Sidebar Navigation**:
+  - [`2026-11-24_13-40-00_feat-dynamic-athlete-repertoire-sport-vault-modal-and-sidebar-integration.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/ui/2026-11-24_13-40-00_feat-dynamic-athlete-repertoire-sport-vault-modal-and-sidebar-integration.md) — Implementasi arsitektur UX *Dynamic Athlete Repertoire* untuk atlet yang saat ini aktif di 2 cabor (Lari & Sepeda) tanpa polusi 31 tab kosong di feed. Memperkenalkan modal katalog `SportVaultModal` dengan status `🟢 Formula Siap` untuk 33 cabor dunia, filter adaptif feed dengan tombol `[ + Cabor (33) ]`, serta integrasi navigasi `Direktori 33 Cabor [33]` dan `+ Aktifkan Coach [VAULT]` di sidebar tanpa reload halaman.
 - **Mesin Icon Khusus 33 Cabang Olahraga Sistem (Specialized Sport Icons Engine)**:
   - [`2026-11-20_13-35-00_feat-specialized-sport-icons-for-33-cabor-and-reusable-icon-engine.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/ui/2026-11-20_13-35-00_feat-specialized-sport-icons-for-33-cabor-and-reusable-icon-engine.md) — Implementasi komponen modular `<SportIcon />` dengan pemetaan icon unik & presisi untuk masing-masing dari 33 cabor dunia (mengeliminasi penggunaan icon sepeda/dumbbell generik pada cabor lain), 8 icon SVG buatan tangan, fallback kluster otomatis, dan test suite verifikasi 42 checks.
 - **Penyelarasan Pemilih Cabor dengan 33 Cabor Resmi Sistem**:
@@ -63,8 +65,11 @@ Mencatat evolusi visual antarmuka dari fase awal hingga kalender multi-model & t
 ---
 
 
-### B. Backend & Mesin Komputasi Sains Olahraga ([`feat/backend/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/)) — 27 Berkas
+### B. Backend & Mesin Komputasi Sains Olahraga ([`feat/backend/`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/)) — 30 Berkas
 
+- [`2026-12-30_13-15-00_feat-phase-5-nextjs-to-python-cabor-telemetry-bridge.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_13-15-00_feat-phase-5-nextjs-to-python-cabor-telemetry-bridge.md) — Implementasi Phase 5 Bridge Next.js API ke FastAPI Python Engine (`caborPythonBridge.ts` & `/api/coach/multi-sport`): Menghubungkan route Next.js ke endpoint `/calculate/coach/cabor-telemetry` dan `/calculate/coach/hybrid-arbitration` secara paralel dengan fallback TypeScript yang aman.
+- [`2026-12-30_06-55-00_feat-phase-4-polymorphic-activity-detail-telemetry-cards.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_06-55-00_feat-phase-4-polymorphic-activity-detail-telemetry-cards.md) — Implementasi Phase 4 Polymorphic Activity Detail View (`ActivitySportPolymorphicDeck.tsx` & kartu klaster Strength, Combat, Team, Precision/Extreme): Adaptasi halaman detail aktivitas berdasarkan klaster fisiologis dari `sport_activity_telemetry` tanpa menampilkan peta GPS atau pace kosong pada cabor non-siklik.
+- [`2026-12-30_06-15-00_feat-phase-3-live-formula-preview-and-telemetry-ingress.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-12-30_06-15-00_feat-phase-3-live-formula-preview-and-telemetry-ingress.md) — Implementasi Phase 3 Live Formula Preview (`liveTelemetryPreview.ts`): Kalkulasi real-time 6 klaster fisiologis (Tonase, 1RM Brzycki, Sheiko INOL, SWOLF, Catapult PlayerLoad, Draw Volume, dan mode BJJ Gi 1.25x) beserta integrasi `<LiveFormulaPreviewBanner />` pada modal ingress.
 - [`2026-11-23_01-10-00_refactor-phase-1-strength-rpe-calibration-and-calisthenics-levers.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-11-23_01-10-00_refactor-phase-1-strength-rpe-calibration-and-calisthenics-levers.md) — Refaktor Fase 1 Mesin Kekuatan (`strength_engine.py`): Kalibrasi 1RM berbasis RPE/RIR (Reactive Training Systems), progresi tuas biomekanika kalistenik (Tuck, Adv Tuck, Straddle, Full), penanganan aman sesi kosong (guard clause), dan pengali kelelahan SSP non-linier Boris Sheiko untuk angkatan berat $\ge 90\%$.
 - [`2026-11-23_00-50-00_feat-phase-6-systemic-fatigue-arbiter-and-multi-sport-ingress.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-11-23_00-50-00_feat-phase-6-systemic-fatigue-arbiter-and-multi-sport-ingress.md) — Implementasi Fase 6 Arbitrase Kelelahan Sistemik & Multi-Sport Ingress API (`systemic_arbiter.py`): Jendela interferensi molekuler AMPK vs mTORC1 (jeda minimal 6 jam), akumulasi indeks pengurasan SSP global harian (CNS drain), matriks tubrukan biomekanis sendi rentan dengan riwayat cedera klinis, dan dispatcher ingress telemetri universal 33 cabor dunia.
 - [`2026-11-23_00-38-00_feat-phase-5-functional-extreme-sports-physiology-engine.md`](file:///c:/Users/MyBook%20Hype%20AMD/OneDrive/Documents/kerja/_code/project_strava/docs/10-changelog/feat/backend/2026-11-23_00-38-00_feat-phase-5-functional-extreme-sports-physiology-engine.md) — Implementasi Fase 5 Mesin Fisiologi Fungsional & Ekstrem (`functional_extreme_engine.py`): daya kerja aktif Metcon & penalti transisi, tegangan katrol tendon jari panjat tebing A2/A4, puncak gaya reaksi tanah pendaratan (GRF), rasio dayung ombak selancar, indeks asimetri dorongan skateboard, kompresi aksial pergelangan tangan senam artistik, dan 10 uji Pytest baru.

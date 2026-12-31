@@ -58,6 +58,11 @@ export function ActivityManualFormFields(props: ActivityManualFormFieldsProps) {
       {setSportSpecificData && (
         <SportSpecificTelemetryFields
           sportType={sportType}
+          durationMinutes={
+            (parseInt(durationHours || "0", 10) || 0) * 60 +
+            (parseInt(durationMinutes || "0", 10) || 0) +
+            Math.round((parseInt(durationSeconds || "0", 10) || 0) / 60)
+          }
           data={sportSpecificData || {}}
           onChange={setSportSpecificData}
         />
